@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build output
+client/dist/
+
+# Database (auto-created and seeded on boot)
+server/src/erp_poc.sqlite
+server/*.sqlite
+
+# Environment
+.env
+server/.env
+client/.env
+client/.env.test
+
+# Impeccable local shots
+.impeccable/shots/
+
+# OS
+Thumbs.db
+.DS_Store

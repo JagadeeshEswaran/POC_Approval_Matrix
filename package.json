@@ -1,0 +1,15 @@
+{
+  "name": "erp-poc-v1",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ERP Approval Flow Orchestrator POC — single-service deployment (API + built client)",
+  "scripts": {
+    "setup": "npm install --prefix server && npm install --prefix client",
+    "build": "npm run build --prefix client",
+    "start": "node server/src/index.js",
+    "seed": "npm run seed --prefix server"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

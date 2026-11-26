@@ -1,0 +1,59 @@
+version: "3.8"
+
+services:
+  erp-poc-api:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: erp-poc-api
+    ports:
+      - "5000:5000"
+    environment:
+      - NODE_ENV=development
+      - PORT=5000
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    volumes:
+      - ./server:/app
+      - /app/node_modules
+    depends_on:
+      - erp-poc-db
+    networks:
+      - erp-poc-net
+
+  erp-poc-db:
+    image: postgres:15-alpine
+    container_name: erp-poc-db
+    environment:
+      POSTGRES_USER: erp_user
+      POSTGRES_PASSWORD: erp_pass
+      POSTGRES_DB: erp_poc
+    ports:
+      - "5432:5432"
+    volumes:
+      - erp_poc_data:/var/lib/postgresql/data
+    networks:
+      - erp-poc-net
+
+  erp-poc-client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    container_name: erp-poc-client
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:5000
+    volumes:
+      - ./client:/app
+      - /app/node_modules
+    depends_on:
+      - erp-poc-api
+    networks:
+      - erp-poc-net
+
+networks:
+  erp-poc-net:
+    driver: bridge
+
+volumes:
+  erp_poc_data:

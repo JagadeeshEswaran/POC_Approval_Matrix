@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T00:45:00Z",
+  "title": "Design System: ERP POC — Approval Flow Orchestrator",
+  "extensions": {
+    "colorMeta": {
+      "ink": { "role": "primary", "displayName": "Ledger Navy", "canonical": "#16233B", "tonalRamp": ["#0F1930", "#16233B", "#1F3050", "#2A3F63", "#43577A", "#6B7FA0", "#93A3BD", "#E4E9F1"] },
+      "surface": { "role": "neutral", "displayName": "Surface Mist", "canonical": "#F5F6F8", "tonalRamp": ["#3D4552", "#565E6C", "#6E7684", "#878F9C", "#A9AFB9", "#D4D8DD", "#ECEEF1", "#F5F6F8"] },
+      "jade": { "role": "tertiary", "displayName": "Approval Jade", "canonical": "#0E7A5F", "tonalRamp": ["#07402F", "#0E7A5F", "#17997A", "#2FB394", "#6BCBB4", "#A5DFD0", "#C9ECDF", "#E9F4EF"] },
+      "agent-brass": { "role": "secondary", "displayName": "Agent Brass", "canonical": "#B08A2E", "tonalRamp": ["#6B5217", "#8F6E1F", "#B08A2E", "#C4A04C", "#D8B76F", "#E7CE96", "#F3E2BC", "#F7F0DE"] },
+      "danger": { "role": "tertiary", "displayName": "Rejection Red", "canonical": "#B42318", "tonalRamp": ["#5C110B", "#B42318", "#C93A2E", "#DB5C4F", "#E88C80", "#F2B8B0", "#F8D8D3", "#FCEBEA"] },
+      "caution": { "role": "tertiary", "displayName": "Review Amber", "canonical": "#B54708", "tonalRamp": ["#5C2504", "#B54708", "#C95D1E", "#DB7637", "#E89A64", "#F2BC96", "#F8D9C4", "#FDF1E3"] },
+      "ink-hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "#E4E9F1", "tonalRamp": ["#AAB4C4", "#BCC5D2", "#CBD3DE", "#DAE0E9", "#E4E9F1", "#EBEEF4", "#F1F3F7", "#F8F9FB"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Page titles only — one per page, Space Grotesk 600 at -0.02em." },
+      "stat": { "displayName": "Stat", "purpose": "Dashboard stat figures, 30px Space Grotesk 600 with tabular feel via size." },
+      "body": { "displayName": "Body", "purpose": "All UI text at 14px Inter with tabular numerals for data." },
+      "label": { "displayName": "Label", "purpose": "Field labels, column heads, timestamps — 12px Inter 500, sentence case." }
+    },
+    "shadows": [
+      { "name": "card", "value": "0 1px 2px rgba(15,25,48,0.06)", "purpose": "Resting cards, inputs, and table containers." },
+      { "name": "pop", "value": "0 8px 24px rgba(15,25,48,0.12)", "purpose": "True overlays only; never decorative." }
+    ],
+    "motion": [
+      { "name": "state-color", "value": "color 150ms cubic-bezier(0.4, 0, 0.2, 1)", "purpose": "Default easing for hover/active color transitions." },
+      { "name": "reduced-motion", "value": "prefers-reduced-motion: reduce → 0ms transitions", "purpose": "All transitions collapse instantly; no essential motion exists." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Navy authority action — create, submit, record.",
+      "html": "<button class=\"ds-btn-primary\">New Request</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #16233B; color: #FFFFFF; border: none; border-radius: 8px; padding: 10px 16px; font-family: Inter, sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; transition: background 150ms cubic-bezier(0.4, 0, 0.2, 1), transform 100ms; } .ds-btn-primary:hover { background: #233654; } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 2px #F5F6F8, 0 0 0 4px #B08A2E; }"
+    },
+    {
+      "name": "Agent Button",
+      "kind": "button",
+      "refersTo": "button-agent",
+      "description": "AI-agent action in Agent Brass — reserved exclusively for agent operations.",
+      "html": "<button class=\"ds-btn-agent\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l1.9 5.7L19.6 10.6l-5.7 1.9L12 18.2l-1.9-5.7L4.4 10.6l5.7-1.9z\"/><path d=\"M19 3v4\"/><path d=\"M21 5h-4\"/></svg>Run AI triage</button>",
+      "css": ".ds-btn-agent { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #B08A2E; color: #FFFFFF; border: none; border-radius: 8px; padding: 10px 16px; font-family: Inter, sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; transition: background 150ms cubic-bezier(0.4, 0, 0.2, 1), transform 100ms; } .ds-btn-agent:hover { background: #8F6E1F; } .ds-btn-agent:active { transform: translateY(1px); } .ds-btn-agent:focus-visible { outline: none; box-shadow: 0 0 0 2px #F5F6F8, 0 0 0 4px #B08A2E; } .ds-btn-agent:disabled { opacity: 0.6; cursor: wait; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Quiet paper action — cancel, back, non-committal steps.",
+      "html": "<button class=\"ds-btn-secondary\">Cancel</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #FFFFFF; color: #16233B; border: 1px solid #E4E9F1; border-radius: 8px; padding: 10px 16px; font-family: Inter, sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; transition: background 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-secondary:hover { background: rgba(228, 233, 241, 0.4); } .ds-btn-secondary:focus-visible { outline: none; box-shadow: 0 0 0 2px #F5F6F8, 0 0 0 4px #B08A2E; }"
+    },
+    {
+      "name": "Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Paper input with brass caret and brass focus ring.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"e.g., Q3 Software License Tender\" />",
+      "css": ".ds-input { display: block; width: 100%; box-sizing: border-box; background: #FFFFFF; color: #16233B; border: 1px solid #E4E9F1; border-radius: 8px; padding: 10px 12px; font-family: Inter, sans-serif; font-size: 14px; caret-color: #B08A2E; box-shadow: 0 1px 2px rgba(15,25,48,0.06); transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-input::placeholder { color: #93A3BD; } .ds-input:focus { outline: none; border-color: #B08A2E; box-shadow: 0 0 0 2px rgba(176, 138, 46, 0.6); }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Hairline container — the only surface vocabulary.",
+      "html": "<div class=\"ds-card\"><h3 class=\"ds-card-title\">Request information</h3><p class=\"ds-card-body\">Flat paper surface, hairline border, whisper shadow.</p></div>",
+      "css": ".ds-card { background: #FFFFFF; border: 1px solid #E4E9F1; border-radius: 12px; padding: 24px; box-shadow: 0 1px 2px rgba(15,25,48,0.06); font-family: Inter, sans-serif; } .ds-card-title { margin: 0 0 12px; font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; color: #16233B; } .ds-card-body { margin: 0; font-size: 14px; line-height: 1.5; color: #16233B; }"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "chip",
+      "refersTo": "badge-approved",
+      "description": "Dot + label status pill; color never carries status alone.",
+      "html": "<span class=\"ds-badge ds-badge-approved\">approved</span> <span class=\"ds-badge ds-badge-pending\">pending</span> <span class=\"ds-badge ds-badge-rejected\">rejected</span>",
+      "css": ".ds-badge { display: inline-flex; align-items: center; gap: 6px; border-radius: 9999px; padding: 4px 10px; font-family: Inter, sans-serif; font-size: 12px; font-weight: 500; line-height: 1; } .ds-badge::before { content: ''; width: 6px; height: 6px; border-radius: 9999px; background: currentColor; } .ds-badge-approved { background: #E9F4EF; color: #0E7A5F; } .ds-badge-pending { background: #FDF1E3; color: #B54708; } .ds-badge-rejected { background: #FCEBEA; color: #B42318; }"
+    },
+    {
+      "name": "AI Triage Panel",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Signature component — Agent Brass tint marks machine-authored analysis.",
+      "html": "<div class=\"ds-ai-panel\"><h4 class=\"ds-ai-panel-title\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l1.9 5.7L19.6 10.6l-5.7 1.9L12 18.2l-1.9-5.7L4.4 10.6l5.7-1.9z\"/></svg>AI triage<span class=\"ds-ai-risk\">high risk</span></h4><p class=\"ds-ai-body\">High-risk tender request valued at $120,000. Executive sign-off required.</p></div>",
+      "css": ".ds-ai-panel { background: rgba(247, 240, 222, 0.6); border: 1px solid rgba(176, 138, 46, 0.3); border-radius: 12px; padding: 20px; font-family: Inter, sans-serif; } .ds-ai-panel-title { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; color: #16233B; } .ds-ai-panel-title svg { color: #8F6E1F; } .ds-ai-risk { margin-left: auto; background: #FCEBEA; color: #B42318; border-radius: 9999px; padding: 4px 10px; font-family: Inter, sans-serif; font-size: 12px; font-weight: 500; } .ds-ai-body { margin: 0; font-size: 14px; line-height: 1.5; color: #16233B; }"
+    },
+    {
+      "name": "Sidebar Nav Link",
+      "kind": "nav",
+      "refersTo": "button-primary",
+      "description": "Navy rail link; active state gains white text and the brass edge marker.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link\" href=\"#\">Dashboard</a><a class=\"ds-nav-link ds-nav-active\" href=\"#\">Requests</a></nav>",
+      "css": ".ds-nav { display: flex; flex-direction: column; gap: 4px; background: #16233B; padding: 16px 12px; font-family: Inter, sans-serif; } .ds-nav-link { position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-radius: 8px; color: #93A3BD; text-decoration: none; font-size: 14px; font-weight: 500; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1), background 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-nav-link:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.05); } .ds-nav-active { color: #FFFFFF; background: rgba(255, 255, 255, 0.1); } .ds-nav-active::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 3px; height: 20px; border-radius: 9999px; background: #B08A2E; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Intelligent Ledger",
+    "overview": "This system borrows its discipline from private banking and its pulse from the AI agent that works inside it. The shell is a deep navy ledger — quiet, ruled, exact — and every surface stays flat, hairlined, and dense with information the way a finance desk expects. The single expressive license is Agent Brass: a warm metallic accent that appears only where the AI agent has acted. Density is deliberate. Screens favor tabular figures, hairline dividers, and sentence-case labels over decoration. Nothing glows, nothing gradients; depth comes from one soft offset shadow vocabulary, and emphasis comes from weight, size, or rarity of color — never ornament.",
+    "keyCharacteristics": [
+      "Navy shell, paper work surface, hairline rules everywhere",
+      "Agent Brass reserved exclusively for AI output",
+      "Tabular numerals on every figure, amount, timestamp, and reference",
+      "Status is always dot + label, never color alone",
+      "One soft shadow vocabulary; flat at rest"
+    ],
+    "rules": [
+      { "name": "The Agent Brass Rule", "body": "Brass appears only on AI-originated content and agent affordances. Humans get navy. Its rarity is what makes the agent legible at a glance.", "section": "colors" },
+      { "name": "The Hairline Rule", "body": "All structure is drawn with 1px #E4E9F1 lines. No heavier borders, no double rules, no filled section backgrounds.", "section": "colors" },
+      { "name": "The Tabular Rule", "body": "Every figure — amounts, references, timestamps, counts — sets tabular numerals. Columns must align down the page.", "section": "typography" },
+      { "name": "The Flat Ledger Rule", "body": "Depth is drawn with hairlines, not elevation. A shadow may confirm interaction; it never replaces a border.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do set every figure in tabular numerals; misaligned columns read as broken.",
+      "Do keep Agent Brass scarcer than any other color — it is the system's voice of intelligence.",
+      "Do draw all structure with 1px Hairline (#E4E9F1) rules.",
+      "Do pair every status color with a dot and a text label."
+    ],
+    "donts": [
+      "Don't place brass on anything a human authored — no brass headings, buttons, or decorations outside AI surfaces.",
+      "Don't use one-sided color bars on rounded containers; use a full border, a tint, or a leading icon.",
+      "Don't introduce gradients, glass, or all-caps labels; emphasis lives in weight, size, and rarity.",
+      "Don't let secondary text drop below 4.5:1 on light surfaces — Muted Slate (#43577A) is the floor, Soft Slate is for navy surfaces only."
+    ]
+  }
+}

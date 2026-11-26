@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-surface text-ink font-sans;
+  }
+  ::selection {
+    @apply bg-brass-tint text-ink;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-brass ring-offset-2 ring-offset-surface;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0ms !important;
+      animation-duration: 0ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* ---------- Buttons ---------- */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-ink text-white rounded-lg text-sm font-medium hover:bg-ink-700 active:translate-y-px transition-colors;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white text-ink border border-ink-100 rounded-lg text-sm font-medium hover:bg-ink-100/40 active:translate-y-px transition-colors;
+  }
+  .btn-brass {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-brass text-white rounded-lg text-sm font-medium hover:bg-brass-dark active:translate-y-px transition-colors;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-3 py-1.5 text-ink-500 text-sm font-medium rounded-md hover:bg-ink-100/60 hover:text-ink transition-colors;
+  }
+
+  /* ---------- Forms ---------- */
+  .input-field {
+    @apply block w-full px-3 py-2.5 bg-white border border-ink-100 rounded-lg text-sm text-ink placeholder-ink-300 shadow-card caret-brass
+      focus:outline-none focus:ring-2 focus:ring-brass/60 focus:border-brass transition;
+  }
+  .field-label {
+    @apply block text-sm font-medium text-ink mb-1.5;
+  }
+
+  /* ---------- Surfaces ---------- */
+  .card {
+    @apply bg-white border border-ink-100 rounded-xl shadow-card;
+  }
+  .ai-panel {
+    @apply bg-brass-tint/60 border border-brass/30 rounded-xl;
+  }
+
+  /* ---------- Stat strip (hairline-divided, not card kit) ---------- */
+  .stat-strip {
+    @apply grid grid-cols-2 md:grid-cols-4 bg-white border border-ink-100 rounded-xl shadow-card overflow-hidden;
+  }
+  .stat-cell {
+    @apply px-6 py-5;
+  }
+  .stat-label {
+    @apply block text-xs font-medium text-ink-500 mb-1;
+  }
+  .stat-value {
+    @apply font-display text-3xl font-semibold text-ink tracking-tight;
+  }
+  .stat-bar {
+    @apply block h-[3px] w-8 rounded-full mt-3;
+  }
+
+  /* ---------- Data table ---------- */
+  .data-table {
+    @apply w-full text-sm;
+  }
+  .data-table thead th {
+    @apply text-left text-xs font-medium text-ink-500 px-4 py-3 border-b border-ink-100;
+  }
+  .data-table tbody td {
+    @apply px-4 py-3.5 border-b border-ink-100/70 text-ink;
+  }
+  .data-table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+  .data-table tbody tr {
+    @apply hover:bg-surface/80 transition-colors;
+  }
+  .num {
+    @apply tabular-nums;
+  }
+
+  /* ---------- Status badges (dot + tinted pill) ---------- */
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium leading-none;
+  }
+  .badge::before {
+    content: '';
+    @apply w-1.5 h-1.5 rounded-full bg-current;
+  }
+  .badge-approved {
+    @apply bg-jade-tint text-jade;
+  }
+  .badge-rejected {
+    @apply bg-danger-tint text-danger;
+  }
+  .badge-pending {
+    @apply bg-caution-tint text-caution;
+  }
+  .badge-sent-back {
+    @apply bg-ink-100 text-ink-500;
+  }
+  .badge-submitted {
+    @apply bg-ink-100 text-ink-500;
+  }
+
+  /* ---------- Sidebar nav ---------- */
+  .nav-link {
+    @apply relative flex items-center gap-3 rounded-lg text-sm font-medium text-ink-300 hover:text-white hover:bg-white/5 transition-colors;
+  }
+  .nav-link-active {
+    @apply text-white bg-white/10;
+  }
+  .nav-link-active::before {
+    content: '';
+    @apply absolute left-0 top-1/2 -translate-y-1/2 h-5 w-[3px] rounded-full bg-brass;
+  }
+}
