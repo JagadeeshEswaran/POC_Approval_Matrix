@@ -126,8 +126,4 @@
   .nav-link-active {
     @apply text-white bg-white/10;
   }
-  .nav-link-active::before {
-    content: '';
-    @apply absolute left-0 top-1/2 -translate-y-1/2 h-5 w-[3px] rounded-full bg-brass;
-  }
 }
