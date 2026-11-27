@@ -4,7 +4,7 @@
   "private": true,
   "description": "ERP Approval Flow Orchestrator POC — single-service deployment (API + built client)",
   "scripts": {
-    "setup": "npm install --prefix server && npm install --prefix client",
+    "setup": "npm install --prefix server && npm install --prefix client --include=dev",
     "build": "npm run build --prefix client",
     "start": "node server/src/index.js",
     "seed": "npm run seed --prefix server"
