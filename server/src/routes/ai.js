@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { OpenAI } = require('openai');
-const { queryGet, runStmt, lastInsertRowid } = require('../db');
+const { queryGet, runStmt } = require('../db');
 
 const HAS_OPENAI_KEY = Boolean(process.env.OPENAI_API_KEY && process.env.OPENAI_API_KEY.trim());
 // Construct the client lazily — the SDK throws at import time without a key,
@@ -189,7 +189,10 @@ router.post('/apply-triage/:requestId', async (req, res) => {
         [requestId, 'ai_triage', 'system', JSON.stringify(result)]
       );
 
-      return res.json({ ...request, ...result });
+      // Return the refreshed row so the UI gets ai_triage / ai_risk_score immediately,
+      // plus the parsed triage result as top-level fields (category, risk_score, etc.)
+      const updated = queryGet('SELECT * FROM requests WHERE id = ?', [requestId]);
+      return res.json({ ...updated, ...result });
     }
 
     const prompt = `You are a procurement and finance assistant. Analyze this request for triage:
@@ -230,7 +233,8 @@ Respond with JSON only:
       [requestId, 'ai_triage', 'system', JSON.stringify(result)]
     );
 
-    res.json({ ...request, ...result });
+    const updated = queryGet('SELECT * FROM requests WHERE id = ?', [requestId]);
+    res.json({ ...updated, ...result });
   } catch (err) {
     console.error('AI apply-triage error:', err);
     res.status(500).json({ error: 'AI triage application failed', detail: err.message });

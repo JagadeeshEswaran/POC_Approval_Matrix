@@ -103,6 +103,25 @@ describe('AI Routes (Mock Mode - No OpenAI Key)', () => {
     expect(getRes.body.ai_compliance).toBeDefined();
   });
 
+  test('POST /api/ai/apply-triage/:requestId returns ai_triage in response body', async () => {
+    const createRes = await request(app).post('/api/requests').send({
+      title: 'Response Body Test',
+      activity_type: 'tender',
+      amount: 75000,
+      department: 'Procurement',
+    });
+    const newId = createRes.body.id;
+
+    const res = await request(app).post(`/api/ai/apply-triage/${newId}`).send({});
+    expect(res.status).toBe(200);
+    expect(res.body.ai_triage).toBeDefined();
+    expect(res.body.ai_risk_score).toBeDefined();
+    expect(res.body.ai_compliance).toBeDefined();
+    expect(res.body.category).toBe('tender');
+
+    await request(app).delete(`/api/requests/${newId}`);
+  });
+
   test('AI triage result logged in audit_log', async () => {
     // Create a fresh request to test audit log
     const reqRes = await request(app).post('/api/requests').send({

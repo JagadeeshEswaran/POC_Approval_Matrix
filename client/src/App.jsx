@@ -54,6 +54,13 @@ function parseTriage(raw) {
   }
 }
 
+// SQLite stores "YYYY-MM-DD HH:MM:SS" (naive). Treat as UTC so timestamps
+// render correctly regardless of the host timezone.
+function parseDbDate(value) {
+  if (!value) return new Date();
+  return new Date(String(value).replace(' ', 'T') + 'Z');
+}
+
 function RiskPill({ risk }) {
   if (!risk) return null;
   const cls =
@@ -372,12 +379,7 @@ function RequestDetail() {
     setAiLoading(true);
     try {
       const res = await aiApplyTriage(request.id);
-      setRequest((prev) => ({
-        ...prev,
-        ai_triage: res.data.ai_triage,
-        ai_risk_score: res.data.ai_risk_score,
-        ai_compliance: res.data.ai_compliance,
-      }));
+      setRequest(res.data);
       loadAudit(request.id);
     } catch (err) {
       alert('AI triage failed: ' + (err.message || 'unknown error'));
@@ -446,8 +448,8 @@ function RequestDetail() {
                   'Status',
                   <span className={`badge ${badgeFor(request.status)}`}>{statusLabel(request.status)}</span>,
                 ],
-                ['Created', <span className="num">{new Date(request.created_at).toLocaleString()}</span>],
-                ['Last updated', <span className="num">{new Date(request.updated_at).toLocaleString()}</span>],
+                ['Created', <span className="num">{parseDbDate(request.created_at).toLocaleString()}</span>],
+                ['Last updated', <span className="num">{parseDbDate(request.updated_at).toLocaleString()}</span>],
               ].map(([label, value]) => (
                 <div key={label}>
                   <dt className="text-xs font-medium text-ink-500 mb-1">{label}</dt>
@@ -520,7 +522,7 @@ function RequestDetail() {
                       <span className={`absolute -left-[5.5px] top-1.5 w-[9px] h-[9px] rounded-full ${dotCls}`} />
                       <p className="text-sm font-medium text-ink">{label}</p>
                       <p className="text-xs text-ink-500 num mt-0.5">
-                        {actor} · {new Date(entry.created_at).toLocaleString()}
+                        {actor} · {parseDbDate(entry.created_at).toLocaleString()}
                       </p>
                     </li>
                   );
@@ -544,7 +546,7 @@ function RequestDetail() {
                       <span className={`badge ${badgeFor(a.decision)}`}>{statusLabel(a.decision)}</span>
                     </div>
                     {a.comments && <p className="text-xs text-ink-500 mt-1">{a.comments}</p>}
-                    <p className="text-xs text-ink-500 num mt-1.5">{new Date(a.created_at).toLocaleString()}</p>
+                    <p className="text-xs text-ink-500 num mt-1.5">{parseDbDate(a.created_at).toLocaleString()}</p>
                   </div>
                 ))
               ) : (
@@ -836,6 +838,65 @@ function CompliancePage() {
   );
 }
 
+/* ---------------- compliance center ---------------- */
+
+function WorkflowsPage() {
+  const [workflows, setWorkflows] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    getWorkflows()
+      .then((r) => {
+        setWorkflows(r.data);
+        setLoading(false);
+      })
+      .catch(() => setLoading(false));
+  }, []);
+
+  if (loading) return <div className="p-4 text-ink-500">Loading...</div>;
+
+  return (
+    <div>
+      <PageHeader
+        title="Workflows"
+        subtitle="Approval templates that route every request"
+      />
+
+      {workflows.length === 0 ? (
+        <EmptyState message="No workflow templates defined yet." />
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {workflows.map((wf) => {
+            const steps = JSON.parse(wf.steps || '[]');
+            return (
+              <div key={wf.id} className="card p-5">
+                <h3 className="font-display text-base font-semibold text-ink mb-3">{wf.name}</h3>
+                <p className="text-sm text-ink-500 mb-4">{wf.description}</p>
+                <div className="space-y-3">
+                  {steps.map((s, i) => (
+                    <div key={i} className="flex items-start gap-3">
+                      <span className="w-6 h-6 rounded-full bg-ink-100 flex items-center justify-center shrink-0 text-xs font-medium text-ink">
+                        {s.step}
+                      </span>
+                      <div>
+                        <p className="text-sm text-ink">{s.role}</p>
+                        <p className="text-xs text-ink-500">{s.action}</p>
+                        {s.condition && (
+                          <p className="text-xs text-caution">{s.condition}</p>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
 /* ---------------- app shell ---------------- */
 
 function App() {
@@ -851,7 +912,7 @@ function App() {
             <Route path="/requests" element={<RequestsPage />} />
             <Route path="/requests/new" element={<NewRequest />} />
             <Route path="/requests/:id" element={<RequestDetail />} />
-            <Route path="/workflows" element={<Dashboard />} />
+            <Route path="/workflows" element={<WorkflowsPage />} />
             <Route path="/compliance" element={<CompliancePage />} />
           </Routes>
         </div>
